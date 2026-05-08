@@ -1,0 +1,47 @@
+# --- Secrets / credentials (NEVER commit) ---
+.env
+.env.*
+*.env
+.envrc
+
+# --- Project data (WRDS license forbids redistribution) ---
+data/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+.python-version
+
+# --- Virtual environments ---
+.venv/
+.venv-*
+venv/
+env/
+
+# --- Test / cache artefacts ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# --- Notebook checkpoints ---
+.ipynb_checkpoints/
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Claude Code local settings (personal) ---
+.claude/settings.local.json
+
+# --- macOS / Windows ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+{
+  "L": 1,
+  "lam": 0.5,
+  "min_news_count": 1,
+  "smooth_window": 30,
+  "tuned_on": "2021-H1",
+  "validated_on": "2021-H2",
+  "selection_metric": "Information Ratio (annualized, gross of cost)",
+  "h1_ir": 1.785950,
+  "h2_ir": -1.495646,
+  "h1_days": 124,
+  "h2_days": 128,
+  "frozen_at": "2026-05-08T16:30:00+00:00",
+  "search_space": {
+    "L": [1, 3, 5, 10],
+    "lam": [0.5, 0.8, 0.95, 1.0],
+    "min_news_count": [1, 3, 5]
+  },
+  "engine_scheme": "bh_block",
+  "pipeline_version": "v5",
+  "note": "v5 amendment 2026-05-08: signal-level MA-30 (per locked-config.md). Re-tuned on the v5 pipeline (search space unchanged; bh_block engine; smooth_window=30 LOCKED, not tuned). Auto-pick by H1 IR is (L=1, lam=0.5, min=1) with H1 IR=+1.786. lam value is degenerate at L=1 (decay never applied) -- ties broken by alphabetical pick; tied configs are (L=1, lam in {0.5, 0.8, 0.95, 1.0}, min=1).",
+  "override": {
+    "applied": true,
+    "reason": "H2 validation gate FAILED (H2 IR=-1.496 < 0). Khai authorized override on 2026-05-08 to use the auto H1-best config anyway, matching the pattern of v3/v4 amendment overrides. The auto-pick is documented as defensible (highest H1 IR in the 48-config grid) but H2 instability is acknowledged: signal exhibits IR sign-flip between 2021 H1 and H2, foreshadowing OOS instability risk in 2022-2024.",
+    "alternative_gate_passing_configs": [
+      {"L": 3, "lam": 0.80, "min_news": 3, "h1_ir": 1.087, "h2_ir": 0.176},
+      {"L": 3, "lam": 0.95, "min_news": 3, "h1_ir": 1.035, "h2_ir": 0.272},
+      {"L": 3, "lam": 1.00, "min_news": 3, "h1_ir": 1.018, "h2_ir": 0.302}
+    ]
+  }
+}
